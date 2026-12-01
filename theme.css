@@ -274,7 +274,7 @@ body.slug-social .lw-topbar a.lw-topbar-option-link[href="/social"] {
 }
 
 /* Mobile menu icon: two bars are pseudo-elements, the third is a box-shadow */
-.lw-topbar .lw-topbar-hamburger-button::before { box-shadow: 0 20px 0 0 var(--aot-plum) !important; }
+.lw-topbar :not(.hamburger-open) > .lw-topbar-hamburger-button::before { box-shadow: 0 20px 0 0 var(--aot-plum) !important; }
 .lw-topbar .lw-topbar-hamburger-button::before,
 .lw-topbar .lw-topbar-hamburger-button::after { background-color: var(--aot-plum) !important; }
 
@@ -464,6 +464,7 @@ body.slug-social .lw-topbar a.lw-topbar-option-link[href="/social"] {
 
 /* Contact hours = Webflow tag */
 .lw-course-card .learnworlds-overline-text.lw-brand-text {
+  color: var(--aot-plum) !important; /* dark sections set brand text to light plum, which hid it */
   display: inline-block;
   align-self: flex-start;
   width: auto !important;
@@ -796,6 +797,39 @@ body.slug-social .lw-topbar a.lw-topbar-option-link[href="/social"] {
   border-radius: var(--aot-radius-md) !important;
   color: hsla(2, 42%, 40%, 1) !important;
   font-weight: 700;
+}
+
+/* Backdrop, labels, links and buttons. The id is needed to beat a LearnWorlds !important */
+#animatedModal.loginForm2.clr1-bg,
+.loginForm2.animated.clr1-bg[class][style] { background-color: hsla(325, 66%, 12%, 0.8) !important; }
+:is(.login-form, .landing-form) .landing-form-input-lbl,
+:is(.login-form, .landing-form) .-or,
+:is(.login-form, .landing-form) .-or span,
+:is(.login-form, .landing-form) .lnd-form-link-lbl,
+:is(.login-form, .landing-form) .lnd-form-link,
+:is(.login-form, .landing-form) .-form-create-forgot a,
+:is(.login-form, .landing-form) .-form-create-forgot a span { font-family: var(--aot-font-body) !important; }
+:is(.login-form, .landing-form) .landing-form-input-lbl { font-size: 16px !important; }
+:is(.login-form, .landing-form) .-form-create-forgot a { font-size: 14px !important; }
+:is(.login-form, .landing-form) .-login-but,
+:is(.login-form, .landing-form) .signup-btn {
+  min-height: 48px;
+  font-size: 16px !important;
+}
+:is(.login-form, .landing-form) .lnd-checkmark-lbl { border-color: var(--aot-plum) !important; border-radius: 2px; }
+/* Forgot password: cancel = alternate, so it does not look like the main action */
+:is(.login-form, .landing-form) .-form-buttons { gap: 12px; }
+:is(.login-form, .landing-form) .-form-buttons .learnworlds-button {
+  text-transform: capitalize !important;
+  font-size: 16px !important;
+}
+:is(.login-form, .landing-form) .-form-buttons .learnworlds-button.close-animatedModal {
+  background-color: var(--aot-white) !important;
+  color: var(--aot-plum) !important;
+}
+:is(.login-form, .landing-form) .-form-buttons .learnworlds-button.close-animatedModal:hover {
+  background-color: var(--aot-plum) !important;
+  color: var(--aot-text-on-dark) !important;
 }
 
 /* ---------------------------------------------------------------------
@@ -1554,7 +1588,44 @@ body.slug-account .app-container { background-color: var(--aot-bg) !important; }
 }
 
 /* ---------------------------------------------------------------------
-   18. OPTIONAL: Webflow section rhythm (80px / 4 / 3 / 3)
+   18. Home (/home) and the card layout it uses
+   Signed-out rules need both the home slug and the Sign in link, so the
+   learner dashboard is never affected.
+   --------------------------------------------------------------------- */
+/* Stats are all zero for visitors */
+body.slug-home:has(.lw-topbar [data-interactive-link-type="openformslink"]) section[data-section-id^="tpl129"] { display: none !important; }
+/* "My" and "Not enrolled" filters need an account (2nd and 3rd pills) */
+body.slug-home:has(.lw-topbar [data-interactive-link-type="openformslink"]) .lw-filters > .filter:nth-child(2),
+body.slug-home:has(.lw-topbar [data-interactive-link-type="openformslink"]) .lw-filters > .filter:nth-child(3) { display: none !important; }
+
+/* Short pages: no white strip under the last section */
+body.lw-page .page-content { background-color: var(--aot-bg) !important; }
+
+/* Centered cards (card2): left aligned like the other course cards */
+.lw-course-card2,
+.lw-course-card2 .lw-card-top,
+.lw-course-card2 .lw-card-top *,
+.lw-course-card2 .lw-course-card-descr,
+.lw-course-card2 .lw-card-author,
+.lw-course-card2 .lw-card-author * { text-align: left !important; }
+.lw-course-card2 .lw-card-author { justify-content: flex-start !important; }
+/* Price beside Enroll, like the dashboard cards */
+.lw-course-card2 .va-sb > .lw-interior-mt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.lw-course-card2 .va-sb > .lw-interior-mt > .card-link { flex: 0 0 100%; }
+.lw-course-card2 .va-sb > .lw-interior-mt > .lw-interior-mt:has(.product-card-enroll-button) {
+  flex: 0 1 58%;
+  order: 1;
+}
+.lw-course-card2 .va-sb > .lw-interior-mt > .lw-interior-mt:has(.lw-course-card-price) { order: 2; }
+
+/* ---------------------------------------------------------------------
+   19. OPTIONAL: Webflow section rhythm (80px / 4 / 3 / 3)
    Uncomment if sections feel tighter than the marketing site.
    If spacing doubles up, LearnWorlds is padding the inner content
    wrapper instead; remove this block.
