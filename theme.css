@@ -1,0 +1,1573 @@
+/* =====================================================================
+   Aspire OT : LearnWorlds theme
+   Loaded as an external stylesheet. Fonts (Poppins, Noto Sans JP) load from
+   <link> tags in the LearnWorlds head code.
+   All sizes are in px on purpose: LearnWorlds uses a smaller root font size.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Tokens
+   --------------------------------------------------------------------- */
+:root {
+  --aot-plum-lightest: #F7EAF2;
+  --aot-plum-lighter:  #EDCFE3;
+  --aot-plum-light:    #CC7AAB;
+  --aot-plum:          #8A1D5C;
+  --aot-plum-dark:     #731851;
+  --aot-plum-darker:   #4A0F34;
+  --aot-coral:         #EF5758;
+
+  --aot-bg:            #F5F6F8;
+  --aot-bg-raised:     #F0DCE9;
+  --aot-white:         #FFFFFF;
+  --aot-text:          #080521;
+  --aot-text-on-dark:  #F5F6F8;
+  --aot-border:        #EDCFE3;
+  --aot-overlay:       hsla(325, 66%, 19%, 0.75);
+
+  --aot-font-heading:  'Poppins', Arial, sans-serif;
+  --aot-font-body:     'Noto Sans JP', Arial, sans-serif;
+
+  --aot-h2: 48px;
+  --aot-h4: 32px;
+
+  --aot-radius-lg: 19.2px;
+  --aot-radius-md: 16px;
+  --aot-radius-sm: 6px;
+
+  --aot-ease: 200ms ease;
+}
+@media (max-width: 991px) { :root { --aot-h2: 44px; --aot-h4: 28px; } }
+@media (max-width: 767px) { :root { --aot-h2: 36px; --aot-h4: 24px; } }
+@media (max-width: 479px) { :root { --aot-h2: 29.6px; --aot-h4: 22.4px; } }
+
+/* ---------------------------------------------------------------------
+   2. Base type
+   LearnWorlds sets --font-family-main-text inline on <body>;
+   an !important stylesheet value beats a normal inline value.
+   --------------------------------------------------------------------- */
+body.lw-page {
+  --font-family-main-text: 'Noto Sans JP', Arial, sans-serif !important;
+  font-family: var(--aot-font-body) !important;
+  background-color: var(--aot-bg) !important;
+  color: var(--aot-text);
+  line-height: 1.5;
+}
+
+/* Icon elements keep the Font Awesome font. :where() adds no specificity. */
+.learnworlds-main-text:where(:not(.learnworlds-icon)),
+.learnworlds-input,
+.learnworlds-button,
+.lw-topbar-option-link {
+  font-family: var(--aot-font-body) !important;
+}
+
+.learnworlds-subheading,
+.learnworlds-heading,
+.learnworlds-heading1,
+.learnworlds-heading2,
+.learnworlds-heading3,
+.learnworlds-overline-text,
+.landing-form-title,
+.login-form-title {
+  font-family: var(--aot-font-heading) !important;
+}
+
+/* Text follows its section's color unless a rule below says otherwise */
+.learnworlds-subheading,
+.learnworlds-heading3,
+.learnworlds-main-text,
+.learnworlds-overline-text,
+.learnworlds-icon {
+  color: inherit !important;
+}
+
+/* Section titles = Webflow H2 */
+.learnworlds-subheading {
+  font-size: var(--aot-h2) !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+}
+
+.learnworlds-heading3 {
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: normal !important;
+}
+
+/* Eyebrows / overlines = Webflow subheading */
+.learnworlds-overline-text {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* Muted text */
+.lw-text-color-fadeout20 { opacity: 0.8; }
+.lw-text-color-fadeout50 { opacity: 0.6; }
+
+/* LearnWorlds stores some of these labels in lowercase */
+[data-node-type="user-stats"] .learnworlds-overline-text,
+.lw-course-card .learnworlds-overline-text { text-transform: capitalize !important; }
+
+/* Course card eyebrow ("Continue where you left off") = plum subheading */
+.lw-course-card .learnworlds-overline-text.lw-text-color-fadeout50 {
+  color: var(--aot-plum) !important;
+  opacity: 1;
+}
+
+/* Brand text = plum (must come after the inherit rule) */
+.lw-brand-text { color: var(--aot-plum) !important; }
+
+/* Inline content links */
+.lw-community-card-descr a,
+.social-link,
+.lnd-form-link,
+.-form-create-forgot a,
+[data-node-type="see-all"] a {
+  color: var(--aot-plum) !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--aot-plum-lighter);
+  text-decoration-thickness: 2px;
+  transition: color 250ms ease, text-decoration-color 250ms ease;
+  cursor: pointer;
+}
+.lw-community-card-descr a:hover,
+.social-link:hover,
+.lnd-form-link:hover,
+.-form-create-forgot a:hover,
+[data-node-type="see-all"] a:hover {
+  color: var(--aot-plum-dark) !important;
+  text-decoration-color: var(--aot-plum-light);
+}
+
+/* ---------------------------------------------------------------------
+   3. Section backgrounds (Webflow Color Scheme 1)
+   --------------------------------------------------------------------- */
+.lw-body-bg  { background-color: var(--aot-bg) !important;           color: var(--aot-text) !important; }
+.lw-light-bg { background-color: var(--aot-plum-lightest) !important; color: var(--aot-text) !important; }
+.lw-brand-bg { background-color: var(--aot-plum) !important;          color: var(--aot-text-on-dark) !important; }
+.lw-dark-bg  { background-color: var(--aot-plum-darker) !important;   color: var(--aot-text-on-dark) !important; }
+
+/* Image overlays use the Webflow plum gradient instead of a solid fill */
+.learnworlds-section-overlay.lw-dark-bg {
+  background-color: var(--aot-overlay) !important;
+  opacity: 1 !important;
+}
+
+/* Brand text on dark/brand backgrounds needs the light plum */
+.lw-dark-bg .lw-brand-text,
+.lw-brand-bg .lw-brand-text { color: var(--aot-plum-lighter) !important; }
+
+/* Course catalog sits on the light page background, like the Webflow course grid */
+section.lw-light-bg[data-section-id^="Courses"],
+section.lw-dark-bg[data-section-id^="Courses"] {
+  background-color: var(--aot-bg) !important;
+  color: var(--aot-text) !important;
+}
+
+/* Page hero (All Courses) = Webflow hero: rounded bottom, 800 H1, light plum eyebrow */
+section.lw-dark-bg.learnworlds-size-extra-large {
+  border-radius: 0 0 var(--aot-radius-lg) var(--aot-radius-lg);
+  overflow: hidden;
+}
+section.lw-dark-bg.learnworlds-size-extra-large .learnworlds-overline-text {
+  color: var(--aot-plum-lighter) !important;
+  font-size: 18.4px !important;
+  text-transform: capitalize !important;
+}
+h1.learnworlds-heading {
+  font-size: 60.8px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+@media (max-width: 991px) { h1.learnworlds-heading { font-size: 52px !important; } }
+@media (max-width: 767px) { h1.learnworlds-heading { font-size: 41.6px !important; } }
+@media (max-width: 479px) { h1.learnworlds-heading { font-size: 38.4px !important; } }
+
+/* My Courses header: the title is colored by inner spans, so reset them to the section color */
+section[data-section-id^="Courses"] h2.learnworlds-subheading span { color: inherit !important; }
+section[data-section-id^="Courses"] h2.learnworlds-subheading .learnworlds-main-text-large {
+  display: inline-block; /* keeps the 48px title line height out of wrapped lines */
+  font-family: var(--aot-font-body) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+section[data-section-id^="Courses"] .learnworlds-button.text-only.has-icon-back {
+  color: var(--aot-plum) !important;
+  font-size: 16px !important;
+  white-space: nowrap;
+}
+
+/* Two-column promo banner (My Courses) */
+section[data-section-id^="cta"] .lw-cols:has(> .lw-dark-bg) {
+  border-radius: var(--aot-radius-lg);
+  overflow: hidden;
+}
+section[data-section-id^="cta"] .lw-dark-bg .learnworlds-overline-text,
+section[data-section-id^="cta"] .lw-dark-bg .learnworlds-overline-text span {
+  color: var(--aot-plum-lighter) !important;
+  text-transform: capitalize !important;
+}
+/* Long words in the promo title clip on phones at H2 size */
+@media (max-width: 767px) {
+  section[data-section-id^="cta"] .lw-dark-bg .learnworlds-subheading {
+    font-size: var(--aot-h4) !important;
+    overflow-wrap: break-word;
+  }
+}
+section[data-section-id^="cta"] .lw-dark-bg .learnworlds-button-solid-brand {
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+}
+section[data-section-id^="cta"] .lw-dark-bg .learnworlds-button-solid-brand:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+
+/* Community uses the page background so the pink stays a single highlight band */
+section.lw-light-bg[data-section-id^="CommunityPosts"] { background-color: var(--aot-bg) !important; }
+
+/* ---------------------------------------------------------------------
+   4. Top navigation
+   --------------------------------------------------------------------- */
+.lw-topbar {
+  background-color: var(--aot-bg) !important;
+  border-bottom: 1px solid var(--aot-border);
+  box-shadow: 0 -4px 20px 0 rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  min-height: 89.6px;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+/* LearnWorlds sizes the logo at 108px tall, which forces a 129px bar */
+.lw-topbar .lw-topbar-logo-col,
+.lw-topbar .lw-topbar-logo-wrapper { height: 80px !important; }
+.lw-topbar .lw-logo {
+  height: 80px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+
+.lw-topbar .lw-topbar-option-link.lw-brand-text,
+.lw-topbar .lw-topbar-option-link {
+  color: var(--aot-text) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  transition: color var(--aot-ease);
+}
+.lw-topbar .lw-topbar-option-link:hover { color: var(--aot-plum) !important; }
+.lw-topbar .menu-icon { color: var(--aot-plum) !important; }
+
+/* Current page. LearnWorlds adds no active class, so match the body slug to the link. */
+body.slug-dashboard .lw-topbar a.lw-topbar-option-link[href="/dashboard"],
+body.slug-courses-learner-enrolled .lw-topbar a.lw-topbar-option-link[href="/courses-learner-enrolled"],
+body.slug-courses-by-subject .lw-topbar a.lw-topbar-option-link[href="/courses-by-subject"],
+body.slug-webinars-workshops .lw-topbar a.lw-topbar-option-link[href="/webinars-workshops"],
+body.slug-social .lw-topbar a.lw-topbar-option-link[href="/social"] {
+  color: var(--aot-plum) !important;
+}
+
+/* Mobile menu icon: two bars are pseudo-elements, the third is a box-shadow */
+.lw-topbar .lw-topbar-hamburger-button::before { box-shadow: 0 20px 0 0 var(--aot-plum) !important; }
+.lw-topbar .lw-topbar-hamburger-button::before,
+.lw-topbar .lw-topbar-hamburger-button::after { background-color: var(--aot-plum) !important; }
+
+/* "Me" button = Webflow Alternate button */
+.lw-topbar .lw-topbar-option-link.button-like {
+  background-color: var(--aot-white) !important;
+  border: 1px solid var(--aot-plum) !important;
+  border-radius: var(--aot-radius-sm) !important;
+  color: var(--aot-plum) !important;
+  font-weight: 700 !important;
+  padding: 0.625em 1.5em !important;
+  transition: background-color var(--aot-ease), color var(--aot-ease);
+}
+.lw-topbar .lw-topbar-option-link.button-like:hover {
+  background-color: var(--aot-plum) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+.lw-topbar .lw-topbar-option-link.button-like .menu-icon { color: inherit !important; }
+
+/* Dropdown menus (nav + catalog filters) */
+.lw-topbar-submenu {
+  background-color: var(--aot-white) !important;
+  border: 1px solid var(--aot-border) !important;
+  border-radius: var(--aot-radius-sm) !important;
+  box-shadow: 0 8px 24px rgba(8, 5, 33, 0.08) !important;
+  overflow: hidden;
+}
+.lw-topbar-submenu .lw-topbar-option-link,
+.lw-topbar-submenu-item {
+  color: var(--aot-text) !important;
+  font-weight: 400 !important;
+  transition: background-color 300ms ease;
+}
+.lw-topbar-submenu-item:hover { background-color: var(--aot-bg-raised) !important; }
+
+/* ---------------------------------------------------------------------
+   5. Buttons
+   Primary = coral, Secondary = plum, Alternate = white outline
+   --------------------------------------------------------------------- */
+.learnworlds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.625em 1.5em !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--aot-radius-sm) !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  transition: color var(--aot-ease), border-color var(--aot-ease), background-color var(--aot-ease) !important;
+}
+.learnworlds-button-small  { font-size: 14px !important; }
+.learnworlds-button-normal { font-size: 16px !important; }
+/* Course card buttons are "small" in LearnWorlds; Webflow buttons are 16px */
+.learnworlds-button.product-card-enroll-button { font-size: 16px !important; }
+.learnworlds-button-rounded { border-radius: var(--aot-radius-sm) !important; }
+
+/* Primary: course access, enroll */
+.learnworlds-button-solid-accent1,
+.learnworlds-button-solid-light {
+  background-color: var(--aot-coral) !important;
+  border-color: var(--aot-coral) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+
+/* Secondary: login, sign up, popup CTA */
+.learnworlds-button-solid-brand,
+.learnworlds-button-solid-dark {
+  background-color: var(--aot-plum) !important;
+  border-color: var(--aot-plum) !important;
+  color: var(--aot-white) !important;
+}
+
+.learnworlds-button-solid-accent1:hover,
+.learnworlds-button-solid-light:hover,
+.learnworlds-button-solid-brand:hover,
+.learnworlds-button-solid-dark:hover {
+  background-color: var(--aot-plum-dark) !important;
+  border-color: var(--aot-plum-dark) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+
+/* Alternate: outline buttons */
+.learnworlds-button-outline-accent1,
+.learnworlds-button-outline-light,
+.learnworlds-button-outline-brand {
+  background-color: var(--aot-white) !important;
+  border-color: var(--aot-plum) !important;
+  color: var(--aot-plum) !important;
+}
+.learnworlds-button-outline-accent1:hover,
+.learnworlds-button-outline-light:hover,
+.learnworlds-button-outline-brand:hover {
+  background-color: var(--aot-plum) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+
+/* Enroll on list cards is an outline variant; keep it coral like the other Enroll buttons */
+.lw-course-card10 .learnworlds-button.product-card-enroll-button {
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+.lw-course-card10 .learnworlds-button.product-card-enroll-button:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+
+/* Load more = Webflow load more button. Guess: LearnWorlds marks these .auto-button */
+.learnworlds-button.auto-button {
+  padding: 11.2px 19.2px !important;
+  border-color: var(--aot-plum) !important;
+  border-radius: var(--aot-radius-md) !important;
+  background-color: var(--aot-plum) !important;
+  color: var(--aot-white) !important;
+  font-size: 19.2px !important;
+}
+.learnworlds-button.auto-button:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+
+/* ---------------------------------------------------------------------
+   6. Welcome banner + stats strip
+   --------------------------------------------------------------------- */
+.lw-my-courses-stats {
+  border-bottom-left-radius: var(--aot-radius-lg);
+  border-bottom-right-radius: var(--aot-radius-lg);
+  overflow: hidden;
+}
+.lw-my-courses-stats .learnworlds-subheading { font-weight: 800 !important; }
+
+[data-node-type="user-stats"] .learnworlds-main-text-very-large:where(:not(.learnworlds-icon)) {
+  font-family: var(--aot-font-heading) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+}
+[data-node-type="user-stats"] .lw-br-1px-fadeout80 {
+  border-right-color: rgba(255, 255, 255, 0.2) !important;
+}
+/* Messages tile inside the plum strip */
+.lw-brand-bg [data-node-type="user-stats"] .lw-body-bg {
+  background-color: var(--aot-bg-raised) !important;
+  color: var(--aot-plum) !important;
+}
+
+/* ---------------------------------------------------------------------
+   7. Cards (shared)
+   White, 19.2px corners, flat. No hover shadow.
+   --------------------------------------------------------------------- */
+.lw-course-card,
+.lw-community-card {
+  background-color: var(--aot-white) !important;
+  color: var(--aot-text) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  overflow: hidden;
+  box-shadow: none !important;
+  border: none !important;
+}
+.lw-course-card:hover,
+.lw-community-card:hover,
+.with-shadow,
+.with-shadow:hover { box-shadow: none !important; }
+
+/* Card body was dark; flip to white like the Webflow course card */
+.lw-course-card .lw-light-bg,
+.lw-course-card .lw-dark-bg {
+  background-color: var(--aot-white) !important;
+  color: var(--aot-text) !important;
+}
+.lw-course-card .lw-padding-small { padding: 32px !important; }
+.lw-course-card .lw-dark-bg .lw-brand-text { color: var(--aot-plum) !important; }
+
+/* Card titles = Webflow H5. Horizontal cards (card8) stay at H6, their column is too narrow */
+.lw-course-card .learnworlds-heading3 {
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+  margin-bottom: 8px;
+}
+.lw-course-card.lw-course-card8 .learnworlds-heading3 { font-size: 20px !important; }
+@media (max-width: 767px) {
+  .lw-course-card .learnworlds-heading3 { font-size: 20px !important; }
+}
+
+/* Contact hours = Webflow tag */
+.lw-course-card .learnworlds-overline-text.lw-brand-text {
+  display: inline-block;
+  align-self: flex-start;
+  width: auto !important;
+  margin-bottom: 16px !important;
+  padding: 4px 10px !important;
+  border: 1px solid var(--aot-plum-lighter);
+  border-radius: var(--aot-radius-md);
+  background-color: var(--aot-plum-lighter);
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+/* Description: 16px, three lines. LearnWorlds already clamps at six */
+.lw-course-card .lw-course-card-descr {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  -webkit-line-clamp: 3 !important;
+}
+
+/* Card images */
+/* Centered, not the Webflow 50% 25%: some LearnWorlds images have a blank band on top */
+.lw-course-card .learnworlds-image { background-position: 50% 50% !important; }
+/* 3:2 with all corners rounded. LearnWorlds sets the ratio with padding-bottom */
+.lw-course-card .learnworlds-image.rectangle {
+  padding-bottom: 66.667% !important;
+  border-radius: var(--aot-radius-lg) !important;
+}
+.lw-course-card8 .learnworlds-image.radius-8 { border-radius: var(--aot-radius-md) !important; }
+
+/* Overlay cards (My Courses, card5): 3:2 image, dark fade so the author name is readable */
+.lw-course-card5 .learnworlds-AR-1-1 { padding-bottom: 66.667% !important; }
+.lw-course-card5 .lw-card-overlay {
+  background-color: transparent !important;
+  background-image: linear-gradient(to top, hsla(325, 66%, 12%, 0.85) 0%, hsla(325, 66%, 19%, 0.6) 45%, hsla(325, 66%, 19%, 0) 80%) !important;
+}
+
+/* "Access for 12 months" badge = Webflow price badge */
+.lw-tags .lw-tag {
+  top: 0;
+  left: 0;
+  margin: 8px; /* plus 2px from LearnWorlds = the 10px Webflow offset */
+  display: inline-block !important; /* flex would drop the spaces between the spans */
+  box-sizing: border-box;
+  height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 14px !important;
+  line-height: 30px !important;
+  white-space: nowrap;
+  border-radius: 10px !important;
+  background-color: var(--aot-white) !important;
+  color: var(--aot-coral) !important;
+  font-family: var(--aot-font-heading) !important;
+  font-weight: 700 !important;
+}
+
+/* Price */
+.lw-course-card-price,
+.lw-course-card-price strong {
+  font-family: var(--aot-font-heading) !important;
+  color: var(--aot-coral) !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}
+
+/* List cards (All Courses, Webinars, card10): price lines up with the right edge */
+.lw-course-card10 .lw-course-card-price {
+  text-align: right !important;
+}
+
+/* My Next Event (Webinars) = white card */
+.lw-my-next-event .lw-content-block .lw-body-bg {
+  border-radius: var(--aot-radius-lg);
+  background-color: var(--aot-white) !important;
+}
+.lw-my-next-event .learnworlds-main-text-normal:where(:not(.learnworlds-icon)) { font-family: var(--aot-font-body) !important; }
+.lw-my-next-event .course-image { border-radius: var(--aot-radius-md); overflow: hidden; }
+.lw-my-next-event .learnworlds-overline-text {
+  color: var(--aot-plum) !important;
+  text-transform: capitalize !important;
+}
+.lw-my-next-event .learnworlds-heading3 { font-size: 24px !important; line-height: 1.4 !important; }
+.lw-my-next-event .learnworlds-button { font-size: 16px !important; }
+
+/* Author avatar */
+.lw-card-author .learnworlds-image.circle,
+.lw-community-card .learnworlds-image.circle {
+  border: 2px solid #F2F2F2;
+}
+.lw-course-card .lw-card-author { gap: 12px; }
+.lw-course-card .lw-card-author > .col:first-child {
+  flex: 0 0 80px !important;
+  width: 80px !important;
+  max-width: 80px !important;
+}
+.lw-course-card .lw-card-author .learnworlds-image.circle {
+  box-sizing: border-box;
+  width: 80px !important;
+  height: 80px !important;
+  padding-bottom: 0 !important;
+}
+/* Author logos: LearnWorlds only serves these 60px wide, so use the Webflow files.
+   Each rule matches the LearnWorlds file name in the inline style. If a logo is
+   re-uploaded in LearnWorlds its name changes and that rule stops matching. */
+/* Aspire OT */
+.lw-card-author .learnworlds-image.circle[style*="bda61ac1c274c4f2463861024ba98140"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6a9834e5c34dc07524e71c1a_aspire%20course%20logo.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}
+/* Tennessee (TNOTA) */
+.lw-card-author .learnworlds-image.circle[style*="6b0a08fbe4de348968af0b9a93ad75d7"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6a847a68ec8fc892c00eea1f_372c845f86c9591ef34173434ff18c87.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 86% auto !important;
+}
+/* Nebraska (NOTA) */
+.lw-card-author .learnworlds-image.circle[style*="7b57dd69eb594f3246be87225ebc9ab8"],
+.lw-card-author .learnworlds-image.circle[style*="9efa7485d5bb1abd290ee724e35ad1d7"],
+.lw-card-author .learnworlds-image.circle[style*="4011c71a41af61a138817a116ac65b0a"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6a958e9e4ece0d39a589aae8_3ba77f283326547684b4451946564705.png") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 86% auto !important;
+}
+/* Georgia (GOTA) */
+.lw-card-author .learnworlds-image.circle[style*="81059442f4c784d21059056b6ca82b57"],
+.lw-card-author .learnworlds-image.circle[style*="cdd848da078f47d3bd11be1c051db57e"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6a999c01e592d25aef57f391_cdd848da078f47d3bd11be1c051db57e.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}
+/* Arizona (ArizOTA) */
+.lw-card-author .learnworlds-image.circle[style*="1f5771ade30efcc64069b7f2061fc059"],
+.lw-card-author .learnworlds-image.circle[style*="a452fc75531df96ead368f14ac1d89cb"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6a958c164ece0d39a586af39_ff81dff9dfe3cae8f4162044a41aa749.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 86% auto !important;
+}
+/* Colorado (OTAC) */
+.lw-card-author .learnworlds-image.circle[style*="6a6bd1620dd364a497f4645cf3c1ee97"],
+.lw-card-author .learnworlds-image.circle[style*="ca8e8b541e87c8e5c808f225b73772a5"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6a99a5b6a85749c44c7ed28a_OTAC%20Logo.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 66% auto !important;
+}
+/* North Dakota (NDOTA) */
+.lw-card-author .learnworlds-image.circle[style*="d8d56524f202d40bcd7c77798fbdfdc3"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6aa82fde92e2c03ed8a2b365_6a63a7ad1328baa79ed650b0_State_Partners_Logo_resized2.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 72% auto !important;
+}
+/* Iowa (IOTA) */
+.lw-card-author .learnworlds-image.circle[style*="d66e1a163ea0c9cb9562bd2627db3298"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6aa80eed33b6472ceaac5404_6a63a7ad1328baa79ed6509b_State_Partners_Logo_resized3.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 68% auto !important;
+}
+/* Virginia (VOTA) */
+.lw-card-author .learnworlds-image.circle[style*="549a957fff539d71ddddf51ec0817318"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6aa95ae2ebe29a31adb814e8_6a63a81ee2224e38d5320e4e_24.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 82% auto !important;
+}
+/* Pennsylvania (POTA) */
+.lw-card-author .learnworlds-image.circle[style*="61d69c592067b9b88fdf86aa461ba495"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6aa9a128c91fab9aab7ed702_6a63a4c6822ec743800735b6_State%20Partner%20Logo.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 86% auto !important;
+}
+/* Louisiana (LOTA) */
+.lw-card-author .learnworlds-image.circle[style*="9314c22612e38aa8711e9118ca403a37"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6aa958b880ef8462fee72f58_6a63a7ad1b8c4a2f48a9effc_State_Partners_Logo_resized1.webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 70% auto !important;
+}
+/* Alabama (ALOTA) */
+.lw-card-author .learnworlds-image.circle[style*="a13855f5a18449bf5b6bfbb7add57b4d"] {
+  background-color: var(--aot-white) !important;
+  background-image: url("https://cdn.prod.website-files.com/69fe25a4edb4722c99e9f863/6aa9af859f4c2bac621549da_Untitled%20design%20(11).webp") !important;
+  background-position: 50% 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: 88% auto !important;
+}
+
+/* Progress bar */
+.lw-course-card-progress {
+  height: 8px !important;
+  border-radius: var(--aot-radius-md) !important;
+  background-color: var(--aot-plum-lighter) !important;
+  overflow: hidden;
+}
+.lw-course-card-progress-bar {
+  height: 100% !important;
+  border-radius: var(--aot-radius-md) !important;
+  background-color: var(--aot-plum) !important;
+}
+
+/* Community cards */
+.lw-community-card.lw-padding-small { padding: 32px !important; }
+.lw-community-card-name { color: var(--aot-text) !important; }
+.lw-community-card .learnworlds-icon { color: var(--aot-plum) !important; }
+
+/* ---------------------------------------------------------------------
+   8. Catalog filters = Webflow tags
+   --------------------------------------------------------------------- */
+.lw-filters { gap: 8px !important; }
+.lw-filters .learnworlds-button.filter,
+.lw-filters .lw-filter-option {
+  background-color: var(--aot-plum-lighter) !important;
+  border: 1px solid var(--aot-plum-lighter) !important;
+  border-radius: var(--aot-radius-md) !important;
+  color: var(--aot-plum) !important;
+  font-family: var(--aot-font-heading) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 4px 12px !important;
+  width: auto !important; /* LearnWorlds makes these 50% wide on phones, which breaks the wrap */
+  margin: 0 !important;
+  opacity: 1 !important;
+  text-transform: capitalize !important; /* beats the .learnworlds-button reset */
+  cursor: pointer;
+}
+.lw-filters .learnworlds-button.filter:hover,
+.lw-filters .lw-filter-option:hover,
+/* If LearnWorlds marks the selected filter with a different class, swap .active here */
+.lw-filters .learnworlds-button.filter.active {
+  background-color: var(--aot-plum) !important;
+  border-color: var(--aot-plum) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+.lw-filters .lw-topbar-submenu-item { font-weight: 400 !important; }
+/* Title case is for the pills only, not the items in their dropdowns */
+.lw-filters .lw-topbar-submenu,
+.lw-filters .lw-topbar-submenu .lw-filter-option,
+.lw-filters .lw-topbar-submenu-item { text-transform: none !important; }
+
+/* ---------------------------------------------------------------------
+   9. Inputs (search, login, sign up)
+   --------------------------------------------------------------------- */
+.learnworlds-input {
+  min-height: 52px;
+  padding: 8px 19.2px !important;
+  border: 2px solid var(--aot-border) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-bg) !important;
+  color: var(--aot-text) !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  box-shadow: none !important;
+  transition: border-color var(--aot-ease), background-color var(--aot-ease);
+}
+.learnworlds-input:focus {
+  outline: none !important;
+  border-color: var(--aot-plum-light) !important;
+  background-color: var(--aot-bg-raised) !important;
+}
+.learnworlds-input::placeholder {
+  color: rgba(8, 5, 33, 0.6) !important;
+  font-weight: 700;
+}
+
+/* Search: input + button read as one control */
+.search-cols .learnworlds-input {
+  border-right: none !important;
+  background-color: var(--aot-white) !important;
+  font-size: 14px !important;
+  border-radius: var(--aot-radius-lg) 0 0 var(--aot-radius-lg) !important;
+}
+.search-cols .learnworlds-button.only-icon {
+  height: 100%;
+  background-color: var(--aot-plum) !important;
+  border: 2px solid var(--aot-plum) !important;
+  border-radius: 0 var(--aot-radius-lg) var(--aot-radius-lg) 0 !important;
+  color: var(--aot-white) !important;
+}
+.search-cols .learnworlds-button.only-icon:hover {
+  background-color: var(--aot-plum-dark) !important;
+  border-color: var(--aot-plum-dark) !important;
+}
+
+.landing-form-input-lbl {
+  font-weight: 700 !important;
+  color: var(--aot-text) !important;
+}
+
+/* ---------------------------------------------------------------------
+   10. Login / sign-up modals
+   --------------------------------------------------------------------- */
+.login-form,
+.landing-form {
+  background-color: var(--aot-white) !important;
+  color: var(--aot-text) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  font-family: var(--aot-font-body) !important;
+}
+.login-form .learnworlds-heading3,
+.landing-form .learnworlds-heading3,
+.landing-form-title {
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+  color: var(--aot-text) !important;
+}
+.lw-field-required-asterisk { color: var(--aot-coral) !important; }
+
+.error-wrapper {
+  background-color: hsla(2, 72%, 64%, 0.10) !important;
+  border: 2px solid hsla(1, 41%, 40%, 0.07) !important;
+  border-radius: var(--aot-radius-md) !important;
+  color: hsla(2, 42%, 40%, 1) !important;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   11. Popups (e.g. Cyber Monday offer)
+   --------------------------------------------------------------------- */
+.popup-dialog {
+  background-color: var(--aot-white) !important;
+  color: var(--aot-text) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  overflow: hidden;
+}
+.popup-dialog .learnworlds-heading3 { font-size: var(--aot-h4) !important; }
+.popup-dialog .lw-brand-text { color: var(--aot-coral) !important; }
+.popup-dialog-close { color: var(--aot-text) !important; }
+
+/* ---------------------------------------------------------------------
+   12. Cookie button
+   --------------------------------------------------------------------- */
+#cookieCornerBox {
+  background-color: var(--aot-plum-darker) !important;
+  color: var(--aot-text-on-dark) !important;
+  font-family: var(--aot-font-body) !important;
+}
+
+/* ---------------------------------------------------------------------
+   13. Community (/social) and the course player's Discuss tab
+   Separate LearnWorlds app: the body has no .lw-page class, so base type
+   and backgrounds are repeated here.
+   --------------------------------------------------------------------- */
+body.slug-social {
+  --font-family-main-text: 'Noto Sans JP', Arial, sans-serif !important;
+  font-family: var(--aot-font-body) !important;
+}
+.social-app-page,
+.social-app-page #social-app,
+.slug-path-player .social-app { background-color: var(--aot-bg) !important; }
+:is(.social-app-page, .slug-path-player .social-app) .social-search-input-wrapper input,
+:is(.social-app-page, .slug-path-player .social-app) .learnworlds-main-text-tiny:where(:not(.learnworlds-icon)),
+:is(.social-app-page, .slug-path-player .social-app) .learnworlds-main-text-very-small:where(:not(.learnworlds-icon)),
+:is(.social-app-page, .slug-path-player .social-app) .learnworlds-main-text-small:where(:not(.learnworlds-icon)),
+:is(.social-app-page, .slug-path-player .social-app) .learnworlds-main-text-normal:where(:not(.learnworlds-icon)) {
+  font-family: var(--aot-font-body) !important;
+}
+
+/* Panels and posts = white cards */
+:is(.social-app-page, .slug-path-player .social-app) .-social-sidebar,
+:is(.social-app-page, .slug-path-player .social-app) .social-header-container,
+:is(.social-app-page, .slug-path-player .social-app) .post-editor-container,
+:is(.social-app-page, .slug-path-player .social-app) .post-item,
+:is(.social-app-page, .slug-path-player .social-app) .social-online-members {
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-white) !important;
+  color: var(--aot-text) !important;
+}
+
+/* Sidebar rows */
+:is(.social-app-page, .slug-path-player .social-app) .social-group-item {
+  border-radius: var(--aot-radius-sm) !important;
+  background-color: transparent !important;
+  transition: background-color var(--aot-ease);
+}
+:is(.social-app-page, .slug-path-player .social-app) .social-group-item:hover { background-color: var(--aot-plum-lightest) !important; }
+:is(.social-app-page, .slug-path-player .social-app) .group-new-posts-indicator { background-color: var(--aot-plum) !important; }
+
+/* Post editor and replies */
+:is(.social-app-page, .slug-path-player .social-app) .social-text-editor {
+  border-radius: var(--aot-radius-md) !important;
+  background-color: var(--aot-bg) !important;
+}
+:is(.social-app-page, .slug-path-player .social-app) .social-comment-text-content {
+  border-radius: var(--aot-radius-md) !important;
+  background-color: var(--aot-plum-lightest) !important;
+}
+:is(.social-app-page, .slug-path-player .social-app) .post-editor-submit-button {
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+  text-transform: capitalize !important;
+}
+:is(.social-app-page, .slug-path-player .social-app) .post-editor-submit-button:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+:is(.social-app-page, .slug-path-player .social-app) .social-member--role {
+  padding: 2px 10px !important;
+  border: 1px solid var(--aot-plum-lighter) !important;
+  border-radius: var(--aot-radius-md) !important;
+  background-color: var(--aot-plum-lighter) !important;
+  color: var(--aot-plum) !important;
+}
+
+/* Search */
+:is(.social-app-page, .slug-path-player .social-app) .social-search-input-wrapper {
+  border: 2px solid var(--aot-border) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-white) !important;
+  overflow: hidden;
+}
+:is(.social-app-page, .slug-path-player .social-app) .social-search-input-wrapper input,
+:is(.social-app-page, .slug-path-player .social-app) .social-search-btn {
+  border: none !important;
+  background-color: var(--aot-white) !important;
+}
+:is(.social-app-page, .slug-path-player .social-app) .social-search-btn { color: var(--aot-plum) !important; }
+
+/* ---------------------------------------------------------------------
+   14. Course landing pages (/course/...)
+   Target: the Webflow course template. LearnWorlds adds no course body class,
+   so pages are found by the two-column detail section (tpl144). Guess: that
+   section is only used on course pages.
+   --------------------------------------------------------------------- */
+
+/* Column width: 1024px like the Webflow course page (+25px gutters each side) */
+body.lw-page:has(section[data-section-id^="tpl144"]) section.learnworlds-section:not(.lw-topbar):not(.lw-dark-bg):not([data-section-id^="tplColumnsLists22"]) > .learnworlds-section-content { max-width: 1074px; }
+
+/* Hero: light, no photo, centered. Always the first section in main, but its size class varies */
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child {
+  padding-top: 90px !important;
+  padding-bottom: 96px !important;
+  background-color: var(--aot-bg) !important;
+  background-image: none !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-section-overlay { display: none !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-heading,
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-heading *,
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-main-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-main-text * { color: var(--aot-text) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-heading {
+  max-width: 976px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-wrap: balance;
+}
+/* Eyebrow = tag. Styled on the inner element so an empty eyebrow shows nothing */
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-overline-text > font:not(:empty),
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-overline-text > span:not(:empty) {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 4px 16px;
+  border-radius: var(--aot-radius-md);
+  background-color: var(--aot-plum-lighter);
+  color: var(--aot-plum) !important;
+  font-size: 14px !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-overline-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-overline-text * { color: var(--aot-plum) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-main-text {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-main-text strong { font-weight: 400; }
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .lw-light-bg { background-color: transparent !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-button-solid-brand {
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+  font-size: 16px !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-button-solid-brand:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+/* Series note = the Webflow plum band, as a panel */
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-button-solid-accent2 {
+  padding: 24px 32px !important;
+  border-color: var(--aot-plum) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-plum) !important;
+  white-space: normal;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-button-solid-accent2,
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section[data-section-id^="tplColumnsLists"]:first-child .learnworlds-button-solid-accent2 * { color: var(--aot-text-on-dark) !important; }
+
+/* Two-column details */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] {
+  padding-top: 112px !important;
+  padding-bottom: 112px !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-subheading,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-subheading * { color: var(--aot-text) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-subheading { font-size: 40px !important; }
+/* Date and time lines typed inside the title, and the location heading */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-subheading > font ~ span,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-subheading > font ~ span *,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .col:first-child .learnworlds-heading4,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .col:first-child .learnworlds-heading4 * {
+  color: var(--aot-plum) !important;
+  font-family: var(--aot-font-body) !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-subheading > font ~ span { display: block; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-overline-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-overline-text * { color: var(--aot-plum) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-heading3,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-heading3 * {
+  color: var(--aot-plum) !important;
+  font-family: var(--aot-font-body) !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-main-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-heading4 {
+  font-family: var(--aot-font-body) !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-main-text-normal { font-family: var(--aot-font-body) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-main-text-small { opacity: 0.8; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-main-text.lw-text-color-fadeout50 { opacity: 1; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .col + .col .learnworlds-main-text *:not(a):not(a *) { color: inherit !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .learnworlds-main-text a {
+  color: var(--aot-plum) !important;
+  font-weight: 700;
+}
+/* "Benefits of this course" in the right column = small heading */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .col + .col .learnworlds-overline-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .col + .col .learnworlds-overline-text * {
+  color: var(--aot-text) !important;
+  font-size: 20px !important;
+}
+/* Left column stays in view while the description scrolls */
+@media (min-width: 992px) and (min-height: 700px) {
+  body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl144"] .lw-cols.main > .col:first-child {
+    position: sticky;
+    top: 120px;
+    align-self: flex-start;
+  }
+}
+
+/* Testimonials: white cards on the page background */
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] {
+  background-color: var(--aot-bg) !important;
+  background-image: none !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-section-overlay { display: none !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-subheading,
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-subheading *,
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-heading3,
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-heading3 *,
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-main-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-main-text * { color: var(--aot-text) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-subheading { text-align: left !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .lw-cols.main.no-gutter {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 48px;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .lw-cols.main.no-gutter > .col {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 48px !important;
+  border: none !important;
+  border-radius: var(--aot-radius-lg);
+  background-color: var(--aot-white);
+  text-align: left !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .col * { text-align: left !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .learnworlds-heading3 {
+  font-family: var(--aot-font-body) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section.lw-light-bg[data-section-id^="tpl11"] .col .learnworlds-main-text {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  opacity: 1;
+}
+
+/* Retired sign-in prompt ("...still seeing the enroll prompt? Click here to sign in.").
+   Checked against all 247 course pages on 2026-12-01: matches the prompt only. */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"] .learnworlds-main-text-large.cursor-pointer,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"] .learnworlds-heading3.cursor-pointer { display: none !important; }
+
+/* Testimonials, second layout: quote icons in a photo section */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) {
+  background-color: var(--aot-bg) !important;
+  background-image: none !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-section-overlay { display: none !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-subheading,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-subheading *,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-main-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-main-text *,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-overline-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-overline-text * { color: var(--aot-text) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-subheading,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .learnworlds-subheading * { text-align: left !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .lw-cols:has(> .col > .fa-quote-right, > .col > .fa-quote-left) {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 48px 25px 0 !important;
+  width: auto !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .lw-cols:has(> .col > .fa-quote-right, > .col > .fa-quote-left) > .col {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 48px !important;
+  border: none !important;
+  border-radius: var(--aot-radius-lg);
+  background-color: var(--aot-white);
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .lw-cols:has(> .col > .fa-quote-right, > .col > .fa-quote-left) > .col,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .lw-cols:has(> .col > .fa-quote-right, > .col > .fa-quote-left) > .col * { text-align: left !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .lw-cols:has(> .col > .fa-quote-right, > .col > .fa-quote-left) .learnworlds-main-text {
+  font-size: 18px !important;
+  line-height: 1.6 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists"]:has(.fa-quote-right, .fa-quote-left) .lw-cols:has(> .col > .fa-quote-right, > .col > .fa-quote-left) .learnworlds-overline-text {
+  font-family: var(--aot-font-body) !important;
+  font-size: 18px !important;
+  text-transform: none !important;
+}
+
+/* Subscription promo */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] { background-color: var(--aot-bg) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .lw-cols:has(> .lw-dark-bg) {
+  border-radius: var(--aot-radius-lg);
+  background-color: var(--aot-plum-darker);
+  overflow: hidden;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .lw-dark-bg .learnworlds-button {
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+  color: var(--aot-text-on-dark) !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .lw-dark-bg .learnworlds-button:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+
+/* Photo fills its half of the promo instead of leaving bands */
+@media (min-width: 992px) {
+  body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .lw-cols:has(> .lw-dark-bg) > .col:first-child { align-self: stretch; }
+  body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .learnworlds-screen-wrapper,
+  body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .learnworlds-screen-wrapper .learnworlds-frame,
+  body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .lw-screen-content { height: 100% !important; }
+  body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tpl37"] .learnworlds-AR-16-9 {
+    height: 100% !important;
+    min-height: 100%;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Course outline: pink band. Do not change text size or width here: times and
+   topics are separate text blocks lined up by hand with blank lines. */
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists22"],
+body.lw-page:has(section[data-section-id^="tpl144"]) section:has(+ section[data-section-id^="tplColumnsLists22"]):not(.lw-topbar) { background-color: var(--aot-plum-lightest) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists22"] .col:first-child:not(:last-child) .learnworlds-main-text,
+body.lw-page:has(section[data-section-id^="tpl144"]) section[data-section-id^="tplColumnsLists22"] .col:first-child:not(:last-child) .learnworlds-main-text * {
+  color: var(--aot-plum) !important;
+  font-weight: 700;
+}
+
+/* Instructor photos */
+body.lw-page:has(section[data-section-id^="tpl144"]) section.learnworlds-size-small .flex-item.flexible .learnworlds-image { border-radius: var(--aot-radius-lg) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) section.learnworlds-size-small[data-section-id^="tplColumnsLists"] .learnworlds-overline-text {
+  color: var(--aot-plum) !important;
+  font-size: 18.4px !important;
+}
+
+/* Secondary H1s used as section titles ("Course Author") = H2 */
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section:not(:first-child) h1.learnworlds-heading {
+  font-size: var(--aot-h2) !important;
+  font-weight: 700 !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) main > section:not(:first-child) h1.learnworlds-heading * { color: inherit !important; }
+
+/* Course contents: white chapter cards on pink */
+body.lw-page:has(section[data-section-id^="tpl144"]) .lw-course-contents-chapter {
+  margin-bottom: 32px !important;
+  padding: 32px !important;
+  border-radius: var(--aot-radius-lg);
+  background-color: var(--aot-white);
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) h3.lw-course-contents-chapter-num { color: var(--aot-plum) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) div.lw-course-contents-chapter-num { border-color: var(--aot-plum-lighter) !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) .lw-course-contents-chapter .learnworlds-heading3 { font-size: 24px !important; }
+body.lw-page:has(section[data-section-id^="tpl144"]) .lw-course-contents-chapter .learnworlds-main-text-large {
+  font-family: var(--aot-font-body) !important;
+  font-size: 16px !important;
+}
+body.lw-page:has(section[data-section-id^="tpl144"]) .lw-course-contents-unit { border-color: var(--aot-plum-lighter) !important; }
+
+/* ---------------------------------------------------------------------
+   15. Course player (/path-player)
+   Separate layout with no .lw-page class. Unit content loads in an iframe;
+   eBook units get this file too, PDF and link units do not.
+   --------------------------------------------------------------------- */
+body.slug-path-player {
+  --font-family-main-text: 'Noto Sans JP', Arial, sans-serif !important;
+  font-family: var(--aot-font-body) !important;
+}
+body.slug-path-player .-first-col,
+body.slug-path-player .-first-col li,
+body.slug-path-player .-first-col button,
+body.slug-path-player .-first-col p,
+body.slug-path-player .-first-col a,
+body.slug-path-player .-default-course-player-topbar,
+body.slug-path-player .-default-course-player-topbar .learnworlds-main-text-small:where(:not(.learnworlds-icon)),
+body.slug-path-player .-first-col .learnworlds-main-text-small:where(:not(.learnworlds-icon)),
+body.slug-path-player .-first-col .learnworlds-main-text-very-small:where(:not(.learnworlds-icon)) { font-family: var(--aot-font-body) !important; }
+
+/* Sidebar header: plum, since coral is for actions only */
+body.slug-path-player .-first-col-topbar,
+body.slug-path-player .-default-course-player-topbar-back,
+body.slug-path-player .-default-course-player-name-progress,
+body.slug-path-player .-first-col-tabs { background-color: var(--aot-plum) !important; }
+body.slug-path-player .-default-course-player-back,
+body.slug-path-player .-default-course-player-back * {
+  color: var(--aot-plum-lighter) !important;
+  font-style: normal !important;
+}
+body.slug-path-player .-default-course-player-back:hover * { color: var(--aot-white) !important; }
+body.slug-path-player h1.-default-course-player-name {
+  font-family: var(--aot-font-heading) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: var(--aot-white) !important;
+}
+body.slug-path-player .first-col-tab-lbl { color: var(--aot-plum-lighter) !important; }
+body.slug-path-player .first-col-tab.-selected-tab .first-col-tab-lbl {
+  color: var(--aot-white) !important;
+  font-weight: 700 !important;
+}
+
+/* Chapters */
+body.slug-path-player .lrn-path-chapter-name,
+body.slug-path-player .lrn-path-chapter-name-btn,
+body.slug-path-player .lrn-path-chapter-name-num,
+body.slug-path-player .lrn-path-chapter-name-txt {
+  font-family: var(--aot-font-heading) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--aot-text) !important;
+}
+body.slug-path-player .lrn-path-chapter[class*="lrn-path-chapter-selected"] .lrn-path-chapter-name * { color: var(--aot-plum) !important; }
+
+/* Units */
+body.slug-path-player .lrn-path-conts {
+  border-radius: var(--aot-radius-md);
+  background-color: var(--aot-plum-lightest) !important;
+  overflow: hidden;
+}
+body.slug-path-player .lrn-path-cont { transition: background-color var(--aot-ease); }
+body.slug-path-player .lrn-path-cont:hover { background-color: var(--aot-bg-raised) !important; }
+body.slug-path-player .lrn-path-cont .lrn-path-cont-link,
+body.slug-path-player .lrn-path-cont .lrn-path-cont-name { color: var(--aot-text) !important; }
+body.slug-path-player .lrn-path-cont.lrn-path-con-selected {
+  background-color: var(--aot-plum-lighter) !important;
+}
+body.slug-path-player .lrn-path-cont.lrn-path-con-selected::after {
+  background-color: var(--aot-plum) !important;
+  box-shadow: none !important; /* LearnWorlds draws the bar as a coral inset shadow */
+}
+body.slug-path-player .lrn-path-completion-circle.completed::after { color: var(--aot-plum) !important; }
+body.slug-path-player .lrn-path-cont.lrn-path-con-selected .lrn-path-cont-link,
+body.slug-path-player .lrn-path-cont.lrn-path-con-selected .lrn-path-cont-name {
+  color: var(--aot-plum) !important;
+  font-weight: 700 !important;
+}
+
+/* Top bar */
+body.slug-path-player .-default-course-player-topbar {
+  border-bottom: 1px solid var(--aot-border);
+  background-color: var(--aot-bg) !important;
+}
+body.slug-path-player .default-course-player-nav-btn,
+body.slug-path-player .default-course-player-nav-btn * {
+  color: var(--aot-plum) !important;
+  font-weight: 700 !important;
+  text-transform: capitalize;
+}
+body.slug-path-player .default-course-player-nav-btn:hover,
+body.slug-path-player .default-course-player-nav-btn:hover * { color: var(--aot-plum-dark) !important; }
+
+/* eBook units (their own document inside the player iframe) */
+body.lw-ebook { font-family: var(--aot-font-body) !important; }
+body.lw-ebook [class*="lw-ebook-mainText"],
+body.lw-ebook [class*="lw-ebook-mainText"] :is(p, li, div, a, span, strong, em):where(:not(.fas, .far, .fab, .learnworlds-icon)) {
+  font-family: var(--aot-font-body) !important;
+  line-height: 1.6;
+}
+body.lw-ebook [class*="lw-ebook-mainText"] { color: var(--aot-text); }
+body.lw-ebook [class*="lw-ebook-mainTextNormal"],
+body.lw-ebook [class*="lw-ebook-mainTextNormal"] :is(p, li, span, a) { font-size: 16px !important; }
+body.lw-ebook [class*="lw-ebook-mainText"] a {
+  color: var(--aot-plum) !important;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   16. Account (/account) and Inbox (/inbox)
+   No .lw-page class on either page, so base type is repeated here.
+   --------------------------------------------------------------------- */
+body.slug-account,
+body.slug-inbox {
+  --font-family-main-text: 'Noto Sans JP', Arial, sans-serif !important;
+  background-color: var(--aot-bg) !important;
+  font-family: var(--aot-font-body) !important;
+}
+body.slug-account .app-container { background-color: var(--aot-bg) !important; }
+
+/* Account: white card */
+.slug-account .account-cnt {
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-white) !important;
+}
+.slug-account .account-cnt :is(.learnworlds-main-text, .learnworlds-main-text-normal, .learnworlds-main-text-small, p, a, span):where(:not(.learnworlds-icon, .fas, .far, .fab)) { font-family: var(--aot-font-body) !important; }
+.slug-account .account-cnt .learnworlds-heading4,
+.slug-account .account-cnt .account-section-title {
+  color: var(--aot-text) !important;
+  font-family: var(--aot-font-heading) !important;
+  font-weight: 700 !important;
+}
+.slug-account .account-section-title { gap: 8px; }
+.slug-account .account-section-title svg { color: var(--aot-plum); }
+
+/* Account: side menu */
+.slug-account .account-menu a {
+  color: var(--aot-text) !important;
+  font-size: 16px !important;
+  text-decoration: none;
+  transition: color var(--aot-ease);
+}
+.slug-account .account-menu a:hover,
+.slug-account .account-menu a.active { color: var(--aot-plum) !important; }
+.slug-account .account-menu a.active { font-weight: 700; }
+
+/* Account: tables */
+.slug-account .account-table {
+  border: 1px solid var(--aot-border);
+  border-radius: var(--aot-radius-md);
+  overflow: hidden;
+}
+.slug-account .account-table-header {
+  border-color: var(--aot-border) !important;
+  background-color: var(--aot-plum) !important;
+}
+.slug-account .account-table-header,
+.slug-account .account-table-header * {
+  color: var(--aot-text-on-dark) !important;
+  font-weight: 700;
+}
+.slug-account .account-table-row { border-color: var(--aot-border) !important; }
+.slug-account .account-table-row:last-child { border-bottom: none !important; }
+.slug-account .account-table-cell,
+.slug-account .account-table-cell a {
+  color: var(--aot-text) !important;
+  font-family: var(--aot-font-body) !important;
+}
+.slug-account .account-table-cell a:hover { color: var(--aot-plum) !important; }
+
+/* Inbox: white panels */
+.slug-inbox #inboxWrapper .lw-body-bg.radius-6 {
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-white) !important;
+}
+.slug-inbox #inboxWrapper :is(.learnworlds-main-text-normal, .learnworlds-main-text-small, .learnworlds-main-text-tiny, input, textarea):where(:not(.learnworlds-icon, .fas, .far, .fab)) { font-family: var(--aot-font-body) !important; }
+.slug-inbox #inboxWrapper .social-search-input-wrapper {
+  border: 2px solid var(--aot-border) !important;
+  border-radius: var(--aot-radius-lg) !important;
+  background-color: var(--aot-white) !important;
+  overflow: hidden;
+}
+.slug-inbox #inboxWrapper .social-search-input-wrapper input,
+.slug-inbox #inboxWrapper .social-search-btn {
+  border: none !important;
+  background-color: var(--aot-white) !important;
+}
+.slug-inbox #inboxWrapper .social-search-btn { color: var(--aot-plum) !important; }
+.slug-inbox #inboxWrapper .-rcvr-wrapper,
+.slug-inbox #inboxWrapper .-msg-wrapper {
+  border: 2px solid var(--aot-border);
+  border-radius: var(--aot-radius-md);
+  background-color: var(--aot-bg) !important;
+}
+/* Send and New message are the page actions = coral */
+.slug-inbox #inboxWrapper .learnworlds-button-solid-brand {
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+}
+.slug-inbox #inboxWrapper .learnworlds-button-solid-brand:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+
+/* ---------------------------------------------------------------------
+   17. Checkout (/payment)
+   The card and bank fields are a Stripe iframe: CSS cannot reach them. Their
+   colors come from the LearnWorlds theme settings.
+   --------------------------------------------------------------------- */
+/* One card: pink order side, white form side */
+.slug-payment .payment-section .lw-cols.no-gutter > .col.lw-light-bg,
+.slug-payment .payment-section .lw-cols.no-gutter > .col.lw-body-bg { padding: 32px !important; }
+.slug-payment .payment-section .lw-cols.no-gutter > .col.lw-light-bg { border-radius: var(--aot-radius-lg) 0 0 var(--aot-radius-lg); }
+.slug-payment .payment-section .lw-cols.no-gutter > .col.lw-body-bg {
+  border-radius: 0 var(--aot-radius-lg) var(--aot-radius-lg) 0;
+  background-color: var(--aot-white) !important;
+}
+@media (max-width: 767px) {
+  .slug-payment .payment-section .lw-cols.no-gutter > .col.lw-light-bg,
+  .slug-payment .payment-section .lw-cols.no-gutter > .col.lw-body-bg { border-radius: var(--aot-radius-lg); }
+}
+.slug-payment .payment-section h3.learnworlds-heading3 {
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+}
+.slug-payment .payment-section .learnworlds-main-text-small:where(:not(.learnworlds-icon)),
+.slug-payment .payment-section .learnworlds-main-text-tiny:where(:not(.learnworlds-icon)) { font-family: var(--aot-font-body) !important; }
+
+/* Order details */
+@media (min-width: 992px) {
+  .slug-payment .payment-section .lw-cols.no-gutter > .col.lw-light-bg > div {
+    position: sticky;
+    top: 120px;
+  }
+}
+.slug-payment .payment-section .single-product-view .learnworlds-image {
+  padding-bottom: 66.667% !important;
+  border-radius: var(--aot-radius-md) !important;
+  background-position: 50% 50% !important;
+}
+.slug-payment .payment-section .single-product-view .learnworlds-overline-text {
+  display: inline-block;
+  width: auto;
+  margin-bottom: 12px !important;
+  padding: 4px 10px;
+  border-radius: var(--aot-radius-md);
+  background-color: var(--aot-plum-lighter);
+  color: var(--aot-plum) !important;
+  font-family: var(--aot-font-heading) !important;
+  font-size: 14px !important;
+}
+.slug-payment .payment-section .single-product-view a.learnworlds-heading3 {
+  -webkit-line-clamp: none !important;
+  max-height: none !important;
+  color: var(--aot-text) !important;
+  font-size: 20px !important;
+  line-height: 1.4 !important;
+  text-decoration: none;
+}
+.slug-payment .payment-section .single-product-view .learnworlds-main-text-normal {
+  margin-top: 8px;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+.slug-payment .payment-section .single-product-view .learnworlds-main-text-tiny {
+  margin-top: 8px !important;
+  font-size: 14px !important;
+}
+
+/* Form side: dividers between steps */
+.slug-payment .payment-section .payment-billing-info,
+.slug-payment .payment-section .payment-method { border-top: 1px solid var(--aot-border); }
+/* Field labels = Webflow form labels */
+.slug-payment .payment-section .learnworlds-overline-text {
+  color: var(--aot-text) !important;
+  font-family: var(--aot-font-body) !important;
+}
+/* LearnWorlds paints a box behind the rounded select */
+.slug-payment .payment-section .select-wrapper { background-color: transparent !important; }
+
+/* Coupon: input and button read as one control, like search */
+/* LearnWorlds fixes the input column too wide, so the button covers the input */
+.slug-payment .payment-section .checkout-coupon .with-input-cols > .col:first-child {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  margin-right: 0 !important;
+  min-width: 0;
+  max-width: none !important;
+}
+.slug-payment .payment-section .checkout-coupon .with-input-cols > .col:last-child {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin-left: 0 !important;
+}
+.slug-payment .payment-section .checkout-coupon .learnworlds-main-text-small { margin-bottom: 8px !important; }
+.slug-payment .payment-section .checkout-coupon .with-input-cols form,
+.slug-payment .payment-section .checkout-coupon .with-input-cols input.learnworlds-input {
+  box-sizing: border-box;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+}
+.slug-payment .payment-section .checkout-coupon .with-input-cols input.learnworlds-input {
+  border-right: none !important;
+  border-radius: var(--aot-radius-lg) 0 0 var(--aot-radius-lg) !important;
+}
+.slug-payment .payment-section .checkout-coupon .learnworlds-button {
+  min-height: 52px;
+  border-color: var(--aot-plum) !important;
+  border-radius: 0 var(--aot-radius-lg) var(--aot-radius-lg) 0 !important;
+  background-color: var(--aot-plum) !important;
+  color: var(--aot-white) !important;
+  font-size: 16px !important;
+}
+.slug-payment .payment-section .checkout-coupon .learnworlds-button:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+
+@media (max-width: 576px) {
+  .slug-payment .payment-section .checkout-coupon .with-input-cols > .col:first-child,
+  .slug-payment .payment-section .checkout-coupon .with-input-cols > .col:last-child {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+  }
+  .slug-payment .payment-section .checkout-coupon .with-input-cols input.learnworlds-input {
+    border-right: 2px solid var(--aot-border) !important;
+    border-radius: var(--aot-radius-lg) !important;
+  }
+  .slug-payment .payment-section .checkout-coupon .learnworlds-button {
+    width: 100%;
+    border-radius: var(--aot-radius-sm) !important;
+  }
+}
+
+/* Terms checkbox */
+.slug-payment .payment-section .checkbox-box {
+  border-color: var(--aot-plum) !important;
+  border-radius: 2px;
+  color: var(--aot-plum) !important;
+}
+.slug-payment .payment-section .checkbox-label a {
+  color: var(--aot-plum) !important;
+  font-weight: 700;
+}
+
+/* Total and pay button = primary */
+.slug-payment .payment-section .order-summary { border-color: var(--aot-border) !important; }
+.slug-payment .payment-section .order-summary strong {
+  font-family: var(--aot-font-heading);
+  font-size: 20px !important;
+}
+.slug-payment .payment-section .checkout-button-wrapper { margin-top: 24px; }
+.slug-payment .payment-section .checkout-button-wrapper .learnworlds-button {
+  padding: 14px 24px !important;
+  border-color: var(--aot-coral) !important;
+  background-color: var(--aot-coral) !important;
+  color: var(--aot-text-on-dark) !important;
+  font-size: 18px !important;
+}
+.slug-payment .payment-section .checkout-button-wrapper .learnworlds-button:hover {
+  border-color: var(--aot-plum-dark) !important;
+  background-color: var(--aot-plum-dark) !important;
+}
+
+/* ---------------------------------------------------------------------
+   18. OPTIONAL: Webflow section rhythm (80px / 4 / 3 / 3)
+   Uncomment if sections feel tighter than the marketing site.
+   If spacing doubles up, LearnWorlds is padding the inner content
+   wrapper instead; remove this block.
+   --------------------------------------------------------------------- */
+/*
+.learnworlds-section.learnworlds-size-normal:not(.no-padding-top)    { padding-top: 80px !important; }
+.learnworlds-section.learnworlds-size-normal:not(.no-padding-bottom) { padding-bottom: 80px !important; }
+@media (max-width: 991px) {
+  .learnworlds-section.learnworlds-size-normal:not(.no-padding-top)    { padding-top: 64px !important; }
+  .learnworlds-section.learnworlds-size-normal:not(.no-padding-bottom) { padding-bottom: 64px !important; }
+}
+@media (max-width: 767px) {
+  .learnworlds-section.learnworlds-size-normal:not(.no-padding-top)    { padding-top: 48px !important; }
+  .learnworlds-section.learnworlds-size-normal:not(.no-padding-bottom) { padding-bottom: 48px !important; }
+}
+*/
