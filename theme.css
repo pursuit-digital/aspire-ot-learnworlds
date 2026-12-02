@@ -692,6 +692,14 @@ body.slug-social .lw-topbar a.lw-topbar-option-link[href="/social"] {
    8. Catalog filters = Webflow tags
    --------------------------------------------------------------------- */
 .lw-filters { gap: 8px !important; }
+/* Dropdown pills (Authors, Categories, Offers) match the plain pills */
+.lw-filters .lw-filter-option {
+  display: inline-flex !important;
+  align-items: center;
+  box-sizing: border-box;
+  height: 31px;
+  line-height: 21px !important;
+}
 .lw-filters .learnworlds-button.filter,
 .lw-filters .lw-filter-option {
   background-color: var(--aot-plum-lighter) !important;
